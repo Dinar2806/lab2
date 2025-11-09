@@ -1,0 +1,74 @@
+import os
+import sys
+import logging
+
+
+
+from src.modules.bash.ls import CommandLS
+from src.modules.valid_and_path_ops import *
+from src.modules.full_cycle import FullCycle
+
+
+
+
+
+def main():
+    current_directory: str = HOME_CATALOG
+
+    logging.basicConfig(
+        filename="/home/dantoom/Документы/labs/lab2/logs/shell.log",
+        level=logging.INFO,
+        format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+        datefmt='%Y-%m-%d %H:%M:%S'
+    )
+    logging.info("Запуск")
+
+    while (True):
+        try:
+            input_command = input(f"{current_directory} $ ")
+            if input_command == "exit()":
+                sys.exit()
+            if not input_command:
+                continue
+            if input_command.isspace():
+                continue
+
+            
+            full_cycle = FullCycle(input_command=input_command, current_directory=current_directory)
+            result = full_cycle.full_cycle(full_cycle.input_command, full_cycle.current_directory)
+            output = result[0]
+            new_directory = result[1]
+            del(input_command)
+            current_directory = new_directory
+            if result != None:
+                print(output)
+                logging.info(output)
+                
+        except KeyboardInterrupt:
+            print("\nВыполнение прервано")
+            logging.info("Выполнение прервано")
+            sys.exit()
+        
+        except ValueError as e:
+            error_message = str(e)
+            print(error_message)
+            logging.error(error_message)
+
+        except PermissionError as e:
+            error_message = str(e)
+            print(error_message)
+            logging.error(error_message)
+
+        except FileNotFoundError as e:
+            error_message = str(e)
+            print(error_message)
+            logging.error(error_message)
+
+        
+        
+                
+    
+    
+if __name__ == "__main__":
+    main()
+

@@ -1,0 +1,122 @@
+from typing import *
+
+import logging
+
+from src.modules.bash.ls import CommandLS
+from src.modules.bash.cd import CommandCD
+from src.modules.bash.cp import CommandCP
+from src.modules.bash.mv import CommandMV
+from src.modules.bash.rm import CommandRM
+from src.modules.bash.cat import CommandCAT
+
+from src.modules.bash.grep import CommandGREP
+from src.modules.bash.history import CommandHISTORY
+from src.modules.bash.tar import CommandTAR, CommandUNTAR
+from src.modules.bash.zip import CommandUNZIP, CommandZIP
+from src.modules.bash.undo import CommandUNDO
+
+from src.modules.valid_and_path_ops import *
+
+
+# logger = logging.getLogger("my_app")
+# logger.setLevel(logging.DEBUG)
+
+# file_handler = logging.FileHandler("")
+
+# formatter = logging.Formatter(
+#     '%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+#     datefmt='%Y-%m-%d %H:%M:%S'
+# )
+# file_handler.setFormatter(formatter)
+
+class FullCycle:
+
+    def __init__(self, input_command: str, current_directory: str):
+        self.input_command: str = input_command
+        self.current_directory: str = current_directory
+
+        # self.tokenized_command: List[str] = shlex_tokenization(input_command)
+        
+    
+    def full_cycle(self, input_command: str, current_directory: str) -> List[str]:
+        
+        
+        output: List[str]
+
+        console_output: str
+        new_directory: str
+        
+        tokenized_command: List[str] = shlex_tokenization(input=input_command)
+        command_name: str = tokenized_command[0]
+        arguments: List[str] = tokenized_command[1:]
+
+        if not commands_list.__contains__(command_name):
+            raise ValueError(f"127: Команда: \"{command_name}\" не найдена")
+        
+        
+            
+        
+        match command_name:
+            case "ls":
+                ls = CommandLS(command=tokenized_command, current_dir=current_directory)
+                res = ls.command_ls(args=ls.args)
+                new_dir = current_directory
+                output = [res, new_dir]
+                return output
+            case "cd":
+                cd = CommandCD(command=tokenized_command, current_dir=current_directory)
+                res = None
+                new_dir = cd.command_cd(args=cd.args, current_dir=current_directory)
+                output = [res, new_dir]
+                return output
+
+            case "cat":
+                cat = CommandCAT(command=tokenized_command, current_dir=current_directory)
+                res = cat.print_file_content(path=cat.args[0], current_dir=current_directory)
+                new_dir = current_directory
+                output = [res, new_dir]
+                return output
+
+            case "cp":
+                cp = CommandCP(command=tokenized_command, current_dir=current_directory)
+                res = cp.command_cp(args=cp.args)
+                new_dir = current_directory
+                output = [res, new_dir]
+                return output
+            case "mv":
+                mv = CommandMV(command=tokenized_command, current_dir=current_directory)
+                res = mv.command_mv(args=mv.args, current_dir=current_directory)
+                new_dir = current_directory
+                output = [res, new_dir]
+                return output
+
+            case "rm":
+                rm = CommandRM(command=tokenized_command, current_dir=current_directory)
+                res = rm.command_rm(args=rm.args, current_dir=self.current_directory)
+                new_dir = current_directory
+                output = [res, new_dir]
+                return output
+
+            case "zip":
+                pass
+
+            case "unzip":
+                pass
+
+            case "tar":
+                pass
+
+            case "untar":
+                pass
+
+            case "grep":
+                pass
+
+            case "undo":
+                pass
+
+            case "history":
+                pass
+
+        
+        
