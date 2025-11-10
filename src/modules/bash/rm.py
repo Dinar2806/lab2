@@ -3,12 +3,47 @@ from typing import *
 from src.modules.valid_and_path_ops import *
 import shutil
 
+
 class CommandRM:
+    """
+    Класс для реализации команды RM (remove) - удаления файлов и директорий.
+    
+    Поддерживает:
+    - Удаление файлов
+    - Рекурсивное удаление директорий с опцией -r
+    
+    Attributes:
+        args (List[str]): Аргументы команды
+        current_dir (str): Текущая рабочая директория
+    """
+    
     def __init__(self, command: List[str], current_dir: str):
+        """
+        Инициализация команды RM.
+        
+        Args:
+            command (List[str]): Полная команда с аргументами
+            current_dir (str): Текущая рабочая директория
+        """
         self.args = command[1:]
         self.current_dir = current_dir
 
     def command_rm(self, args: List[str], current_dir: str) -> str:
+        """
+        Выполняет удаление файлов или директорий.
+        
+        Args:
+            args (List[str]): Аргументы команды
+            current_dir (str): Текущая рабочая директория
+            
+        Returns:
+            str: Сообщение о результате удаления
+            
+        Raises:
+            ValueError: При попытке удалить корневую или родительскую директорию
+            FileNotFoundError: Если путь не существует
+            ValueError: При попытке удалить директорию без опции -r
+        """
         path_to_remove: str
         if args[0] == "-r":
             path_to_remove = args[1]
@@ -40,16 +75,3 @@ class CommandRM:
             else:
                 os.remove(path)
                 return f"Файл {path} успешно удален"
-
-
-
-        # try:
-        #     os.remove
-        # except FileNotFoundError:
-        #     return f"Ошибка: Файл '{path}' не найден"
-        # except PermissionError:
-        #     return f"Ошибка: Нет прав доступа к файлу '{path}'"
-        # except UnicodeDecodeError:
-        #     return f"Ошибка: Не удается декодировать файл '{path}'"
-        # except Exception as e:
-        #     return f"Неизвестная ошибка: {e}"

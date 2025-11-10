@@ -68,6 +68,7 @@ class FullCycle:
                 res = None
                 new_dir = cd.command_cd(args=cd.args, current_dir=current_directory)
                 output = [res, new_dir]
+                logging.info(f"directory changed to {new_dir}")
                 return output
 
             case "cat":
@@ -75,6 +76,7 @@ class FullCycle:
                 res = cat.print_file_content(path=cat.args[0], current_dir=current_directory)
                 new_dir = current_directory
                 output = [res, new_dir]
+                logging.info(res)
                 return output
 
             case "cp":
@@ -82,12 +84,14 @@ class FullCycle:
                 res = cp.command_cp(args=cp.args)
                 new_dir = current_directory
                 output = [res, new_dir]
+                logging.info(res)
                 return output
             case "mv":
                 mv = CommandMV(command=tokenized_command, current_dir=current_directory)
                 res = mv.command_mv(args=mv.args, current_dir=current_directory)
                 new_dir = current_directory
                 output = [res, new_dir]
+                logging.info(res)
                 return output
 
             case "rm":
@@ -95,28 +99,59 @@ class FullCycle:
                 res = rm.command_rm(args=rm.args, current_dir=self.current_directory)
                 new_dir = current_directory
                 output = [res, new_dir]
+                logging.info(res)
                 return output
 
             case "zip":
-                pass
+                zip = CommandZIP(command=tokenized_command, current_dir=current_directory)
+                res = zip.command_zip(args=zip.args, current_dir=zip.current_dir)
+                new_dir = current_directory
+                output = [res, new_dir]
+                logging.info(res)
+                return output
 
             case "unzip":
-                pass
+                unzip = CommandUNZIP(command=tokenized_command, current_dir=current_directory)
+                res = unzip.command_unzip(args=unzip.args, current_dir=unzip.current_dir)
+                new_dir = current_directory
+                output = [res, new_dir]
+                logging.info(res)
+                return output
 
             case "tar":
-                pass
+                tar = CommandTAR(command=tokenized_command, current_dir=current_directory)
+                res = tar.command_tar(args=tar.args, current_dir=tar.current_dir)
+                new_dir = current_directory
+                output = [res, new_dir]
+                logging.info(res)
+                return output
 
             case "untar":
-                pass
+                untar = CommandUNTAR(command=tokenized_command, current_dir=current_directory)
+                res = untar.command_untar(args=untar.args, current_dir=untar.current_dir)
+                new_dir = current_directory
+                output = [res, new_dir]
+                logging.info(res)
+                return output
 
             case "grep":
-                pass
+                grep = CommandGREP(command=tokenized_command, current_dir=current_directory)
+                res = grep.command_grep(args=grep.args, current_dir=grep.current_dir)
+                new_dir = current_directory
+                output = [res, new_dir]
+                logging.info(res)
+                return output
 
             case "undo":
                 pass
 
             case "history":
-                pass
+                history = CommandHISTORY(command=tokenized_command, current_dir=current_directory)
+                res = history.command_history(args=history.args, current_dir=history.current_dir)
+                new_dir = current_directory
+                output = [res, new_dir]
+                logging.info("Success history output")
+                return output
 
         
         

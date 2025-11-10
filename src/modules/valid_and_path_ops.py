@@ -2,9 +2,12 @@ from typing import *
 import os
 import shlex
 import logging
+import zipfile
+import tarfile
 
 HOME_CATALOG: str = "/home/dantoom/for_lab2" #стартовая директория
-
+LOG_FILE: str = "/home/dantoom/Документы/labs/lab2/logs_&_history/shell.log"
+HISTORY_FILE: str = "/home/dantoom/Документы/labs/lab2/logs_&_history/.history"
 # LOG_FILE = "/var/log/python-lab-2/shell.log"
 # LOGGING_LEVEL: int = logging.DEBUG
 
@@ -34,6 +37,53 @@ commands_list = ["ls", "cd", "cat", "cp", "mv", "rm", "zip", "unzip", "tar", "un
 
 options_list = ["-l", "-r", "-i"]
 
+
+def write_to_history(history_file: str, command_number: int, command: str):
+    """
+    Записывает команду в файл истории в формате: <номер> <команда>
+    
+    Args:
+        history_file (str): Путь к файлу истории
+        command_number (int): Номер команды
+        command (str): Введенная команда
+    """
+    try:
+        with open(history_file, 'a', encoding='utf-8') as f:
+            f.write(f"{command_number} {command}\n")
+    except Exception as e:
+        logging.error(f"Ошибка записи в историю: {e}")
+
+
+def read_last_command_number(history_file: str) -> int:
+    """
+    Читает последний номер команды из файла истории.
+    
+    Args:
+        history_file (str): Путь к файлу истории
+        
+    Returns:
+        int: Последний номер команды (0 если файл не существует или пуст)
+    """
+    if not os.path.exists(history_file):
+        return 0
+    
+    try:
+        with open(history_file, 'r', encoding='utf-8') as f:
+            lines = f.readlines()
+            if not lines:
+                return 0
+            
+            # Берем последнюю строку и извлекаем номер
+            last_line = lines[-1].strip()
+            if last_line:
+                parts = last_line.split(' ', 1)
+                if parts and parts[0].isdigit():
+                    return int(parts[0])
+        return 0
+    except Exception:
+        return 0
+
+
 def parent_path(current_dir: str) -> str:
     if current_dir == HOME_CATALOG:
         return current_dir
@@ -62,9 +112,21 @@ def shlex_tokenization(input: str) -> List[str]:
         
     return full_arr
 
-inp = "ls -l Documents"
 
 
+def colorize_dirs(list_of_objects: List[str], current_dir):
+    res_arr: List[str] = []
+    for obj in list_of_objects:
+        path = make_path(current_dir=current_dir, path=obj)
+        if os.path.isdir(path):
+            res_arr.append(f"\033[34m{obj}\033[0m")
+        elif zipfile.is_zipfile(path) or tarfile.is_tarfile(path):
+            res_arr.append(f"\033[31m{obj}\033[0m")
+        elif os.path.isfile(path):
+            res_arr.append(obj)
+        else:
+            ValueError("Ошибка при получении данных")
+    return res_arr
 
 def path_exists(path: str) -> bool:
     return os.path.exists(path=path)

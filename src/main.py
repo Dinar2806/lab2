@@ -14,9 +14,11 @@ from src.modules.full_cycle import FullCycle
 
 def main():
     current_directory: str = HOME_CATALOG
+    history_file = HISTORY_FILE
+    command_counter = read_last_command_number(history_file)
 
     logging.basicConfig(
-        filename="/home/dantoom/Документы/labs/lab2/logs/shell.log",
+        filename=LOG_FILE,
         level=logging.INFO,
         format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
         datefmt='%Y-%m-%d %H:%M:%S'
@@ -33,6 +35,8 @@ def main():
             if input_command.isspace():
                 continue
 
+            command_counter += 1
+            write_to_history(history_file, command_counter, input_command)
             
             full_cycle = FullCycle(input_command=input_command, current_directory=current_directory)
             result = full_cycle.full_cycle(full_cycle.input_command, full_cycle.current_directory)
@@ -40,7 +44,7 @@ def main():
             new_directory = result[1]
             del(input_command)
             current_directory = new_directory
-            if result != None:
+            if output != None and output != "":
                 print(output)
                 logging.info(output)
                 
